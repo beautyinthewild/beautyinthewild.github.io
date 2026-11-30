@@ -70,6 +70,34 @@ lw_eemp <-SQM_eemp%>%
   mutate(REGION="East End")
 ```
 
+Fix the code by adding as.numeric to all the files to avoid errors for variables with characters. 
+
+```{r}
+lw_west <- SQM_west %>%
+  select(STANDARD.NAME, LOCATION, POINTS, SQM..LW.) %>%
+  mutate(
+    across(c(POINTS, SQM..LW.), as.numeric),
+    REGION = "West End")
+
+lw_north <- SQM_north %>%
+  select(STANDARD.NAME, LOCATION, POINTS, SQM..LW.) %>%
+  mutate(
+    across(c(POINTS, SQM..LW.), as.numeric),
+    REGION = "North Shore")
+
+lw_south <- SQM_south %>%
+  select(STANDARD.NAME, LOCATION, POINTS, SQM..LW.) %>%
+  mutate(
+    across(c(POINTS, SQM..LW.), as.numeric),
+    REGION = "South Shore")
+
+lw_eemp <- SQM_eemp %>%
+  select(STANDARD.NAME, LOCATION, POINTS, SQM..LW.) %>%
+  mutate(
+    across(c(POINTS, SQM..LW.), as.numeric),
+    REGION = "East End")
+```
+
 Combine the landward values from each data set, stack them together.
 
 ```{r}
@@ -163,6 +191,33 @@ zenith_south <-SQM_south%>%
 zenith_eemp <-SQM_eemp%>%
   select(STANDARD.NAME, LOCATION, POINTS, SQM.ZENITH)%>%
   mutate(REGION="East End")
+```
+
+Fix the code by adding as.numeric to all the files to avoid errors for variables with characters. 
+```{r}
+zenith_west <- SQM_west %>%
+  select(STANDARD.NAME, LOCATION, POINTS, SQM.ZENITH) %>% 
+  mutate(
+    across(c(POINTS, SQM.ZENITH), as.numeric),
+    REGION = "West End")
+
+zenith_north <- SQM_north %>%
+  select(STANDARD.NAME, LOCATION, POINTS, SQM.ZENITH) %>%
+  mutate(
+    across(c(POINTS, SQM.ZENITH), as.numeric),
+    REGION = "North Shore")
+
+zenith_south <- SQM_south %>%
+  select(STANDARD.NAME, LOCATION, POINTS, SQM.ZENITH) %>%
+  mutate(
+    across(c(POINTS, SQM.ZENITH), as.numeric),
+    REGION = "South Shore")
+
+zenith_eemp <- SQM_eemp %>%
+  select(STANDARD.NAME, LOCATION, POINTS, SQM.ZENITH) %>%
+  mutate(
+    across(c(POINTS, SQM.ZENITH), as.numeric),
+    REGION = "East End")
 ```
 
 Combine the data sets and stack them together.
@@ -278,6 +333,34 @@ seaward_south <-SQM_south%>%
 seaward_eemp <-SQM_eemp%>%
   select(STANDARD.NAME, LOCATION, POINTS, SQM..SW.)%>%
   mutate(REGION="East End")
+```
+
+Use as numeric to avoid error in code.
+
+```{r}
+seaward_west <- SQM_west %>%
+  select(STANDARD.NAME, LOCATION, POINTS, SQM..SW.) %>%
+  mutate(
+    across(c(POINTS, SQM..SW.), as.numeric),
+    REGION = "West End")
+
+seaward_north <- SQM_north %>%
+  select(STANDARD.NAME, LOCATION, POINTS, SQM..SW.) %>%
+  mutate(
+    across(c(POINTS, SQM..SW.), as.numeric),
+    REGION = "North Shore")
+
+seaward_south <- SQM_south %>%
+  select(STANDARD.NAME, LOCATION, POINTS, SQM..SW.) %>%
+  mutate(
+    across(c(POINTS, SQM..SW.), as.numeric),
+    REGION = "South Shore")
+
+seaward_eemp <- SQM_eemp %>%
+  select(STANDARD.NAME, LOCATION, POINTS, SQM..SW.) %>%
+  mutate(
+    across(c(POINTS, SQM..SW.), as.numeric),
+    REGION = "East End")
 ```
 
 Combine the data sets and stack them together.
@@ -768,6 +851,7 @@ sum_disoriented %>%
     strip.text = element_text(color = "black", face = "bold"),
     axis.title.y = element_text(margin = margin(t = 0, r = 15, b = 0, l = 0)))
 ```
+
 Mortality Across Years for Hawksbill and Green Turtle Hatchlings
 ```{r}
 mortality_years <- stx_disorient %>%
