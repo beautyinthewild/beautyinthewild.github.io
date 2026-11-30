@@ -1,9 +1,6 @@
-name: "my-website"
 navbar:
-  title: "Home"
   left:
-    - text: "Markdown"
+    - text: "Home"
       href: index.html
-    - text: "About"
-      href: about.html
-output_dir: docs
+    - text: "Resume"
+      href: resume.html
