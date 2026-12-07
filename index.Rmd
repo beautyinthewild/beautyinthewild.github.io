@@ -95,7 +95,8 @@ lw_eemp <- SQM_eemp %>%
   select(STANDARD.NAME, LOCATION, POINTS, SQM..LW.) %>%
   mutate(
     across(c(POINTS, SQM..LW.), as.numeric),
-    REGION = "East End")
+    REGION = "East End")%>%
+  drop_na()
 ```
 
 Combine the landward values from each data set and stack them together.
@@ -217,7 +218,8 @@ zenith_eemp <- SQM_eemp %>%
   select(STANDARD.NAME, LOCATION, POINTS, SQM.ZENITH) %>%
   mutate(
     across(c(POINTS, SQM.ZENITH), as.numeric),
-    REGION = "East End")
+    REGION = "East End")%>%
+  drop_na()
 ```
 
 Combine the data sets and stack them together.
@@ -225,11 +227,17 @@ Combine the data sets and stack them together.
 ```{r}
 zenith_stx <-rbind(zenith_west, zenith_north, zenith_south, zenith_eemp) 
 
+zenith_stx_clean<-zenith_stx%>%
+  drop_na(LOCATION, POINTS, SQM.ZENITH, REGION)
+
+#  I used this code instead of the one above
 zenith_stx_clean <- zenith_stx %>%
   mutate(
     SQM.ZENITH = as.numeric(SQM.ZENITH),
     LOCATION = trimws(LOCATION),
-    STANDARD.NAME = trimws(STANDARD.NAME))
+    STANDARD.NAME = trimws(STANDARD.NAME),
+    REGION = trimws(REGION)) %>%
+  drop_na(LOCATION, POINTS, SQM.ZENITH, REGION)
 ```
 
 Calculate zenith averages for each beach. Take the average of all the points for each site.
@@ -356,11 +364,10 @@ seaward_south <- SQM_south %>%
     across(c(POINTS, SQM..SW.), as.numeric),
     REGION = "South Shore")
 
-seaward_eemp <- SQM_eemp %>%
-  select(STANDARD.NAME, LOCATION, POINTS, SQM..SW.) %>%
-  mutate(
-    across(c(POINTS, SQM..SW.), as.numeric),
-    REGION = "East End")
+seaward_eemp <-SQM_eemp%>%
+  select(STANDARD.NAME, LOCATION, POINTS, SQM..SW.)%>%
+  mutate(REGION="East End")%>%
+  drop_na()
 ```
 
 Combine the data sets and stack them together.
